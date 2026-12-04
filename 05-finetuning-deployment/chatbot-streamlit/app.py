@@ -1,5 +1,5 @@
 """
-LLM Chatbot Application (Updated with OpenAI Cost Tracking + Conversation Stats)
+LLM Chatbot Application (Updated with Streaming Fix + OpenAI Cost Tracking)
 Compatible with LangChain v0.2+
 """
 
@@ -14,6 +14,8 @@ from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_community.chat_message_histories import ChatMessageHistory
 from langchain_core.chat_history import BaseChatMessageHistory
+from langchain_core.callbacks.base import BaseCallbackHandler
+
 from utils import count_tokens, estimate_cost
 
 
@@ -37,6 +39,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+
 # --------------------------
 # COST TRACKING
 # --------------------------
@@ -48,7 +51,6 @@ def initialize_cost_tracker():
         "output_tokens": 0,
         "total_cost_usd": 0.0
     }
-
 
 
 def update_costs(costs: dict, input_tokens: int, output_tokens: int, model: str):
@@ -63,6 +65,20 @@ def update_costs(costs: dict, input_tokens: int, output_tokens: int, model: str)
 
 
 # --------------------------
+# STREAMING CALLBACK 
+# --------------------------
+
+class StreamlitCallbackHandler(BaseCallbackHandler):
+    def __init__(self, placeholder):
+        self.placeholder = placeholder
+        self.buffer = ""
+
+    def on_llm_new_token(self, token, **kwargs):
+        self.buffer += token
+        self.placeholder.markdown(self.buffer)
+
+
+# --------------------------
 # INITIALIZATION
 # --------------------------
 
@@ -70,6 +86,7 @@ def initialize_llm(model_name: str, temperature: float) -> ChatOpenAI:
     return ChatOpenAI(
         model=model_name,
         temperature=temperature,
+        streaming=True,
         api_key=os.getenv("OPENAI_API_KEY"),
     )
 
@@ -109,9 +126,7 @@ def main():
 
     st.markdown("<h1 class='main-header'>🤖 LLM Chatbot Lab</h1>", unsafe_allow_html=True)
 
-    # ------------------------------------
-    # SIDEBAR
-    # ------------------------------------
+    # SIDEBAR SETTINGS
     with st.sidebar:
         st.header("⚙️ Configuration")
 
@@ -147,12 +162,9 @@ def main():
             st.metric("Estimated Cost (USD)", f"${st.session_state.costs['total_cost_usd']:.4f}")
 
         st.divider()
-        st.caption("Token & cost estimates provided by OpenAI usage metadata.")
+        st.caption("Token & cost estimates provided using OpenAI usage metadata.")
 
-    # -------------------------
-    # SESSION STATE
-    # -------------------------
-
+    # SESSION INIT
     if "messages" not in st.session_state:
         st.session_state.messages = []
 
@@ -162,21 +174,16 @@ def main():
     if "costs" not in st.session_state:
         st.session_state.costs = initialize_cost_tracker()
 
-    # Init model + chain
-    llm = initialize_llm(model_name, 
-                         temperature)
+    llm = initialize_llm(model_name, temperature)
     system_prompt = get_system_prompt(persona)
     chain = build_chain(system_prompt, llm)
 
-    # Display chat history
+    # DISPLAY HISTORY
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
-    # -------------------------
     # CHAT INPUT
-    # -------------------------
-
     if user_input := st.chat_input("Type your message here..."):
 
         st.session_state.messages.append({"role": "user", "content": user_input})
@@ -186,38 +193,33 @@ def main():
             st.markdown(user_input)
 
         with st.chat_message("assistant"):
-            with st.spinner("Thinking..."):
-                try:
-                    response = chain.invoke({
-                        "input": user_input,
-                        "history": st.session_state.memory.messages,
-                    })
+            try:
+                placeholder = st.empty()
+                st_callback = StreamlitCallbackHandler(placeholder)
 
-                    ai_text = response.content
+                response = chain.invoke(
+                    {"input": user_input, "history": st.session_state.memory.messages},
+                    config={"callbacks": [st_callback]},
+                )
 
-                    # Update costs using OpenAI metadata
-                    usage = response.usage_metadata or {}
+                ai_text = st_callback.buffer or response.content
+                placeholder.markdown(ai_text)
 
-                    input_tokens = usage.get("input_tokens", 0)
-                    output_tokens = usage.get("output_tokens", 0)
+                st.session_state.memory.add_ai_message(ai_text)
+                st.session_state.messages.append({"role": "assistant", "content": ai_text})
 
-                    st.session_state.costs = update_costs(
-                        st.session_state.costs,
-                        input_tokens,
-                        output_tokens,
-                        model_name  # envoyé par l’utilisateur dans la sidebar
-                    )
+                usage = response.usage_metadata or {}
+                st.session_state.costs = update_costs(
+                    st.session_state.costs,
+                    usage.get("input_tokens", 0),
+                    usage.get("output_tokens", 0),
+                    model_name
+                )
 
+                st.rerun()
 
-                    # Display response
-                    st.markdown(ai_text)
-
-                    # Save
-                    st.session_state.memory.add_ai_message(ai_text)
-                    st.session_state.messages.append({"role": "assistant", "content": ai_text})
-
-                except Exception as e:
-                    st.error(f"Error: {str(e)}")
+            except Exception as e:
+                st.error(f"Error: {str(e)}")
 
 
 if __name__ == "__main__":

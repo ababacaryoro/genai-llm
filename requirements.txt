@@ -1,0 +1,28 @@
+# Bibliothèques pour Google Colab ou tout environnement pip.
+# Colab fournit déjà torch, transformers, datasets, pandas, scikit-learn, matplotlib :
+# ce fichier n'ajoute que ce qui manque.
+# Dans un notebook :
+#   !pip install -q -r https://raw.githubusercontent.com/ababacaryoro/genai-llm/main/requirements.txt
+openai
+anthropic
+langchain>=1.0
+langchain-openai
+langchain-anthropic
+langchain-huggingface
+langchain-community
+langchain-text-splitters
+langgraph>=1.0
+sentence-transformers
+tiktoken
+faiss-cpu
+pypdf
+peft
+bitsandbytes
+accelerate
+mlflow>=3.1
+textstat
+fastapi
+uvicorn
+streamlit
+python-dotenv
+rich
