@@ -1,6 +1,6 @@
 # Environnement de travail
 
-Le support de cette formation est sur la branche **`formation_v2`** du dépôt `ababacaryoro/genai-llm`. Toutes les instructions ci-dessous l'utilisent ; la branche `main` contient la version précédente.
+Le support de cette formation est sur la branche **`formation_v2`** du dépôt `ababacaryoro/genai-llm`. Toutes les instructions ci-dessous l'utilisent ; ne pas utiliser la branche `main`.
 
 À faire **avant les TP**. Compter 20 à 30 minutes, surtout du téléchargement.
 
