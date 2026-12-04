@@ -1,5 +1,7 @@
 # Environnement de travail
 
+Le support de cette formation est sur la branche **`formation_v2`** du dépôt `ababacaryoro/genai-llm`. Toutes les instructions ci-dessous l'utilisent ; la branche `main` contient la version précédente.
+
 À faire **avant les TP**. Compter 20 à 30 minutes, surtout du téléchargement.
 
 Trois façons d'exécuter les TP. En choisir une et la garder pendant les deux jours.
@@ -35,12 +37,12 @@ Les clés vont dans un fichier `.env` à la racine du dépôt (options B et C) o
 
 ## A. Google Colab
 
-1. Ouvrir <https://colab.research.google.com>, puis *Fichier > Ouvrir un notebook > GitHub*, coller `ababacaryoro/genai-llm` et choisir le notebook. Chaque notebook a aussi un badge *Open in Colab* en tête.
+1. Ouvrir <https://colab.research.google.com>, puis *Fichier > Ouvrir un notebook > GitHub*, coller `ababacaryoro/genai-llm`, choisir la branche `formation_v2` dans la liste *Branche*, puis le notebook. Chaque notebook a aussi un badge *Open in Colab* en tête.
 2. Ajouter les clés : icône clé dans la barre de gauche (*Secrets*), créer `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` et `HF_TOKEN`, et activer *Accès au notebook* pour chacune.
 3. Exécuter la première cellule de code du notebook. Elle installe les bibliothèques manquantes et charge les secrets :
 
    ```python
-   !pip install -q -r https://raw.githubusercontent.com/ababacaryoro/genai-llm/main/requirements.txt
+   !pip install -q -r https://raw.githubusercontent.com/ababacaryoro/genai-llm/formation_v2/requirements.txt
    ```
 
 4. Enregistrer une copie : *Fichier > Enregistrer une copie dans Drive*.
@@ -55,7 +57,7 @@ Remarques :
 
 ## B. GitHub Codespaces
 
-1. Sur <https://github.com/ababacaryoro/genai-llm>, cliquer sur *Code > Codespaces > Create codespace on main*.
+1. Sur <https://github.com/ababacaryoro/genai-llm>, choisir la branche `formation_v2` (menu des branches en haut à gauche), puis cliquer sur *Code > Codespaces > Create codespace on formation_v2*.
 2. Attendre la construction du conteneur (environ 5 minutes la première fois). L'environnement est installé automatiquement et `.env` est créé à partir de `.env.example`.
 3. Ouvrir `.env` et renseigner les clés.
 4. Dans le terminal : `uv run python scripts/check_env.py`.
@@ -90,7 +92,7 @@ VS Code les propose à l'ouverture du dépôt.
 
 Vérifier dans un terminal : `git --version`. Si la commande échoue, installer depuis <https://git-scm.com/downloads> (options par défaut sous Windows).
 
-Sans Git, le dépôt se télécharge en zip : *Code > Download ZIP* sur la page GitHub.
+Sans Git, le dépôt se télécharge en zip : sur la page GitHub, choisir la branche `formation_v2`, puis *Code > Download ZIP*.
 
 ### 3. Installer uv
 
@@ -115,7 +117,7 @@ uv --version
 ### 4. Récupérer le dépôt
 
 ```bash
-git clone https://github.com/ababacaryoro/genai-llm.git
+git clone -b formation_v2 https://github.com/ababacaryoro/genai-llm.git
 cd genai-llm
 ```
 

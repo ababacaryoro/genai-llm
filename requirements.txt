@@ -2,7 +2,7 @@
 # Colab fournit déjà torch, transformers, datasets, pandas, scikit-learn, matplotlib :
 # ce fichier n'ajoute que ce qui manque.
 # Dans un notebook :
-#   !pip install -q -r https://raw.githubusercontent.com/ababacaryoro/genai-llm/main/requirements.txt
+#   !pip install -q -r https://raw.githubusercontent.com/ababacaryoro/genai-llm/formation_v2/requirements.txt
 openai
 anthropic
 langchain>=1.0

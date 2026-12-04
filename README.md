@@ -14,12 +14,14 @@ Support d'une formation de deux jours (14 heures) : fonctionnement des grands mo
 
 ## Démarrage
 
+Le support de cette formation est sur la branche **`formation_v2`** du dépôt. La branche `main` contient la version précédente : ne pas l'utiliser.
+
 Guide complet : [SETUP.md](SETUP.md). Il décrit trois façons de travailler (Google Colab, GitHub Codespaces, VS Code en local avec `uv`) sous macOS et Windows, les comptes à créer et les clés API.
 
 Installation locale, en résumé :
 
 ```bash
-git clone https://github.com/ababacaryoro/genai-llm.git
+git clone -b formation_v2 https://github.com/ababacaryoro/genai-llm.git
 cd genai-llm
 uv sync
 cp .env.example .env
