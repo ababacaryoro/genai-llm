@@ -230,3 +230,6 @@ outputs/
 # Local, per-user editor settings
 .vscode/settings.json
 .DS_Store
+
+# Module 4 : index vectoriels recalculables
+04-rag-agents/index/
