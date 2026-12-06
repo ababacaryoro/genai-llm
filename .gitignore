@@ -233,3 +233,8 @@ outputs/
 
 # Module 4 : index vectoriels recalculables
 04-rag-agents/index/
+
+# Module 5 : index, adaptateurs LoRA et sorties d'entraînement
+05-finetuning-deployment/service/index/
+05-finetuning-deployment/modeles/
+05-finetuning-deployment/sorties_lora/

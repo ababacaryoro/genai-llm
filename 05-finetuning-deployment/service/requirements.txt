@@ -1,0 +1,11 @@
+fastapi>=0.115
+uvicorn>=0.30
+pandas>=2.2
+faiss-cpu>=1.8
+langchain>=1.0
+langchain-openai>=1.0
+langchain-anthropic>=1.0
+langchain-community>=0.4
+langchain-text-splitters>=1.0
+mlflow>=3.1
+python-dotenv>=1.0
