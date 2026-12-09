@@ -13,9 +13,9 @@ Assistant qui répond à des questions sur le don du sang et la transfusion à p
 | 1. LLM seul | 15 questions de référence et 2 hors corpus : exactitude sans documents | |
 | 2. Découpage | Taille fixe ou récursif, taille et chevauchement | |
 | 3. Embeddings | Modèle local multilingue, similarité cosinus | |
-| 4. FAISS | Index, recherche, *hit@k* selon le découpage, modèle local ou API | Mesure *hit@k* |
+| 4. FAISS | Index, recherche, *hit@k* selon le découpage, modèle local ou API | |
 | 5. Génération | Chaîne LangChain, prompt avec sources et refus | Consignes du prompt |
-| 6. RAG correctif et adaptatif | Graphe LangGraph : routage, notation des extraits, reformulation, refus | Décision après notation |
+| 6. RAG correctif et adaptatif | Graphe LangGraph : routage, notation des extraits, reformulation, refus | |
 | 7. Bilan | Exactitude, refus, coût, durée : LLM seul, RAG simple, RAG correctif | |
 
 L'index du modèle local prend environ 2 minutes à calculer sur un portable sans GPU (quelques secondes avec un GPU sur Colab) ; il est ensuite enregistré dans `index/` (non suivi par git).
@@ -24,13 +24,13 @@ L'index du modèle local prend environ 2 minutes à calculer sur un portable san
 
 Chatbot de conseil sur un catalogue de 3 840 articles de mode.
 
-| Partie | Contenu | À faire |
-|---|---|---|
-| 1. Mémoire | Tampon, fenêtre (`trim_messages`), résumé : oubli et tokens par tour | Mémoire par résumé |
-| 2. Outils | Index FAISS du catalogue avec filtres, outils `@tool` et leur schéma | Outil guide des tailles |
-| 3. ReAct à la main | `bind_tools`, boucle action / observation | Exécution des outils |
-| 4. Agent LangChain | `create_agent`, traces MLflow | |
-| 5. Chatbot final | RAG, ReAct, mémoire par conversation (`checkpointer`, `thread_id`), résumé automatique, garde-fou | |
+| Partie | Contenu |
+|---|---|
+| 1. Mémoire | Tampon, fenêtre (`trim_messages`), résumé : oubli et tokens par tour |
+| 2. Outils | Index FAISS du catalogue avec filtres, outils `@tool` et leur schéma |
+| 3. ReAct à la main | `bind_tools`, boucle action / observation |
+| 4. Agent LangChain | `create_agent`, traces MLflow |
+| 5. Chatbot final | RAG, ReAct, mémoire par conversation (`checkpointer`, `thread_id`), résumé automatique, garde-fou |
 
 Application web du même agent, avec les images des articles proposés (local ou Codespaces), à la racine du dépôt :
 

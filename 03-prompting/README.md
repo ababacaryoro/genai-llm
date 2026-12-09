@@ -9,9 +9,9 @@ Prérequis : clés API dans `.env` ou dans les secrets Colab, voir [SETUP.md](..
 | Partie | Contenu | À faire |
 |---|---|---|
 | 1. Tokens | Découpage `tiktoken` (français, anglais, nombres, émojis), coût annuel d'un assistant | Calcul du coût |
-| 2. Probabilités | Distribution du token suivant avec Qwen en local, température, top-k, top-p ; *logprobs* et température par API | Fonction top-p |
+| 2. Probabilités | Distribution du token suivant avec Qwen en local, température, top-k, top-p ; *logprobs* et température par API | |
 | 3. Structure | `PromptBuilder` (rôle, instruction, données, format), extraction d'entités, délimiteurs face à une injection de consigne | Prompt d'extraction ; prompt délimité |
-| 4. Few-shot | `ChatPromptTemplate`, `FewShotChatMessagePromptTemplate`, mesure du F1 sur les 120 avis du TP2-2 | Choix des exemples |
+| 4. Few-shot | `ChatPromptTemplate`, `FewShotChatMessagePromptTemplate`, mesure du F1 sur les 120 avis du TP2-2 | |
 
 ## TP3-2 — Faire raisonner un LLM (`TP3_2_raisonnement.ipynb`, environ 35 min)
 
@@ -19,8 +19,8 @@ Prérequis : clés API dans `.env` ou dans les secrets Colab, voir [SETUP.md](..
 |---|---|---|
 | 1. Décomposition | Un avis négatif traité en un prompt, puis en trois étapes enchaînées (extraire, classer, répondre) | Prompt de la réponse client |
 | 2. Chain-of-Thought | 30 problèmes MGSM en français : direct, CoT zero-shot, CoT few-shot | Consigne CoT |
-| 3. Self-consistency | 5 raisonnements par problème, vote majoritaire | Vote |
-| 4. Tree of Thoughts | Proposer des pistes, les noter, développer la meilleure (réduire les retours produit) | Critères d'évaluation |
+| 3. Self-consistency | 5 raisonnements par problème, vote majoritaire | |
+| 4. Tree of Thoughts | Proposer des pistes, les noter, développer la meilleure (réduire les retours produit) | |
 | 5. Raisonnement intégré | `reasoning_effort` *low* et *medium* : exactitude et tokens de raisonnement facturés | |
 
 Coût des appels API : environ 0,05 $ pour une exécution complète des deux TP.

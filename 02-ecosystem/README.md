@@ -17,12 +17,12 @@ Prérequis : clés OpenAI et Anthropic dans `.env` (local, Codespaces) ou dans l
 
 Classement de 120 avis (40 par classe) en *positive*, *neutral*, *negative* :
 
-| Approche | Modèle | À faire |
-|---|---|---|
-| ML classique | TF-IDF + régression logistique, entraînée sur 14 000 avis | |
-| Encodeurs | DistilBERT (2 classes + seuil), BERT multilingue (1 à 5 étoiles) | Convertir 2 classes en 3 |
-| Petit décodeur | Qwen2.5-0.5B-Instruct en local, prompt *zero-shot* | Normaliser la réponse libre |
-| Décodeur par API | gpt-5.4-nano, sortie structurée, appels parallèles | Analyser les erreurs |
+| Approche | Modèle |
+|---|---|
+| ML classique | TF-IDF + régression logistique, entraînée sur 14 000 avis |
+| Encodeurs | DistilBERT (2 classes + seuil), BERT multilingue (1 à 5 étoiles) |
+| Petit décodeur | Qwen2.5-0.5B-Instruct en local, prompt *zero-shot* |
+| Décodeur par API | gpt-5.4-nano, sortie structurée, appels parallèles |
 
 Chaque approche est enregistrée comme un *run* MLflow (F1 macro, accuracy, durée, coût).
 
